@@ -1,5 +1,9 @@
 @import "./refinements.css";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root{--ink:#eaffff;--muted:#92b5bd;--cyan:#53f3e9;--cyan2:#21bad0;--deep:#020b13;--panel:#061d2a;--line:rgba(109,234,231,.17)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--deep)}body{margin:0;background:var(--deep);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1240px,calc(100% - 48px));margin:auto}.eyebrow{margin:0 0 18px;color:var(--cyan);font:700 11px/1.2 Arial;letter-spacing:.2em;text-transform:uppercase}.surface-section{position:relative;padding:126px 0;border-top:1px solid rgba(91,238,235,.06);overflow:hidden}.surface-section:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 85% 10%,rgba(55,224,222,.07),transparent 27%),linear-gradient(rgba(111,242,235,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(111,242,235,.022) 1px,transparent 1px);background-size:auto,70px 70px,70px 70px;mask-image:linear-gradient(to bottom,black,transparent 75%)}.section-head{display:grid;grid-template-columns:1.25fr .75fr;gap:80px;align-items:end}.section-head h2,.pearl-intro h2,.founder-copy h2,.final-inner h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.98;letter-spacing:-.052em;font-weight:500}.section-head>p,.pearl-intro>p,.founder-copy>p,.final-inner>p{color:var(--muted);font-size:16px;line-height:1.8;margin:0}.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 5% cover 28%}@keyframes reveal{from{opacity:.15;transform:translateY(38px)}to{opacity:1;transform:none}}
 

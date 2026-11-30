@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /lipicure-worldclass
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:30'
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    groups:
+      routine-updates:
+        update-types:
+          - minor
+          - patch
+    labels:
+      - dependencies
+      - security
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies
+      - security
