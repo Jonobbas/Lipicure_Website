@@ -1,0 +1,135 @@
+/* Living ocean: type, layout and motion for the animated homepage. Loaded after globals.css. */
+:root{--sans:"Instrument Sans Variable","Helvetica Neue",Arial,sans-serif;--label:#86b9be}
+body,.eyebrow,.facility-controls input,.facility-controls select,.contribution-form input,.contribution-form select,.contribution-form textarea{font-family:var(--sans)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* ---- hero ---- */
+.hero-content{width:min(900px,76vw)}
+.hero-image{inset:0;transform:none;transition:none}
+.hero-canvas{opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.ocean-lens{background:linear-gradient(90deg,rgba(1,12,24,.80) 0%,rgba(1,14,28,.46) 30%,transparent 56%),linear-gradient(0deg,rgba(2,11,19,.92) 0%,rgba(2,11,19,.30) 13%,transparent 26%)}
+.hero-content h1{font-weight:600;letter-spacing:-.045em;word-spacing:.04em;line-height:.9;font-size:clamp(58px,7.4vw,118px);text-shadow:0 2px 40px rgba(0,12,26,.45)}
+.hero-content h1 span{font-weight:420;background:linear-gradient(100deg,#53f3e9 0 38%,#eaffff 50%,#53f3e9 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:light-pass 9s ease-in-out infinite;padding-bottom:.12em;margin-bottom:-.12em}
+@keyframes light-pass{0%,35%{background-position:100% 0}75%,100%{background-position:0% 0}}
+.hero-content>p{color:#d3e6e9;text-shadow:0 1px 18px rgba(0,12,26,.6)}
+.hero-label{font-size:11px;letter-spacing:.14em;background:rgba(3,20,34,.42);backdrop-filter:blur(6px)}
+.brand small{font-size:9px;letter-spacing:.19em}.nav-links{font-size:14px}.nav-cta{padding:12px 18px!important}
+.depth-readout{font-size:11px;letter-spacing:.14em;font-variant-numeric:tabular-nums}.depth-readout b span{display:inline-block;min-height:3.4em}
+.status-cell span{font-size:11px;letter-spacing:.1em;color:var(--label)}.status-cell strong{font-size:13px;white-space:nowrap}.lab-status{width:auto;grid-template-columns:repeat(3,auto)}
+.scroll-cue{font-size:11px;letter-spacing:.14em;color:#a9cdd1}
+.hotspot{width:44px;height:44px}.is-live .hotspot{left:0;top:0;right:auto}
+.hotspot:before{inset:15px;background:rgba(83,243,233,.18)}.hotspot:after{inset:9px}.hotspot:hover:before,.hotspot:focus-visible:before{background:var(--cyan)}
+.hotspot-label{right:42px;font-size:11px;letter-spacing:.08em}.hotspot-label:empty{display:none}
+.modal-card span{font-size:11px}.modal-card>button{width:44px;height:44px;margin:-14px -16px 0 0;font-size:24px}.modal-card p{font-size:16px}
+
+/* ---- shared section finish ---- */
+.eyebrow,.pearl-intro>.eyebrow,.founder-copy>.eyebrow,.final-inner>.eyebrow{margin:0 0 20px;color:var(--cyan);font-size:12px;line-height:1.2;letter-spacing:.14em;font-weight:600}.final-inner>.eyebrow{max-width:none;margin-bottom:24px}
+.section-head h2,.pearl-intro h2,.founder-copy h2,.final-inner h2,.lead-project-copy h2{font-weight:560;letter-spacing:-.036em;word-spacing:.05em;text-wrap:balance}
+.section-head>p,.pearl-intro>p:not(.eyebrow),.founder-copy>p:not(.eyebrow),.lead-project-copy>p:not(.eyebrow){font-size:17px;line-height:1.7;color:#a7c6cc}
+.current-node,.translation-proof article,.process-card,.bio-card,.role-card,.knowledge-card,.project-readout,.journey-depth>div{--lx:50%;--ly:-40%}
+.current-node:after,.translation-proof article:after,.process-card:after,.bio-card:after,.role-card:after,.knowledge-card:after,.project-readout:after,.journey-depth>div:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--lx) var(--ly),rgba(83,243,233,.15),transparent 62%)}
+.translation-proof article,.process-card,.bio-card,.knowledge-card,.project-readout{position:relative}
+.current-node:hover:after,.translation-proof article:hover:after,.process-card:hover:after,.bio-card:hover:after,.role-card:hover:after,.knowledge-card:hover:after,.project-readout:hover:after,.journey-depth>div:hover:after{opacity:1}
+.button-primary,.button-secondary{font-size:14px;letter-spacing:.01em;min-height:48px}
+.button-primary{position:relative;overflow:hidden}.button-primary:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s ease}.button-primary:hover:before{transform:translateX(110%)}
+
+/* the lab stays in sight behind the sections that talk about it */
+.lead-project,.founder,.collaboration{isolation:isolate}
+.lead-project:after,.founder:after,.collaboration:after{content:"";position:absolute;z-index:-1;pointer-events:none;background:url('/images/living/lab-plate.webp') no-repeat}
+.lead-project:after{inset:-12% 0 -12% 34%;background-size:auto 190%;background-position:58% 82%;opacity:.62;mask-image:radial-gradient(72% 70% at 62% 50%,#000 20%,transparent 92%)}
+.founder:after{inset:-10% 0 0 0;background-size:max(100%,1500px) auto;background-position:70% 0;opacity:.55;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+.collaboration:after{inset:-8% 0 auto 40%;height:80%;background-size:auto 260%;background-position:88% 4%;opacity:.42;mask-image:linear-gradient(250deg,#000 10%,transparent 78%),linear-gradient(180deg,#000 30%,transparent);mask-composite:intersect}
+.project-readout,.journey-depth>div{background:linear-gradient(145deg,rgba(8,56,68,.62),rgba(2,18,28,.80));backdrop-filter:blur(9px)}
+.role-card{background:linear-gradient(160deg,rgba(8,46,58,.72),rgba(2,16,25,.88));backdrop-filter:blur(9px)}
+
+/* labels were 7-10px; nothing on the page now drops below 11px */
+.current-node span,.bio-card>span,.journey-depth span,.role-card>span{font-size:12px;letter-spacing:.06em;color:var(--label)}
+.current-node strong{font-size:20px;font-weight:550}.current-node small{font-size:14px}
+.translation-proof span,.card-tag,.project-readout small,.role-card p b,.knowledge-card>div,.knowledge-card b,.stage-detail small,.stage-detail>p:first-child{font-size:11px;letter-spacing:.1em}
+.role-card p b,.project-readout small,.knowledge-card b,.card-tag{color:var(--label)}
+.translation-proof p,.bio-card p,.role-card p,.project-readout>p,.knowledge-card p{font-size:15px;line-height:1.62;color:#a7c6cc}
+.project-readout strong{font-size:14px}.project-tags span{font-size:13px;letter-spacing:.01em}.check-row{font-size:16px}.collaboration-cta p{font-size:14px}.text-link{font-size:13px;letter-spacing:.04em;text-transform:none}
+.footer-line p,.footer-line small{font-size:12px;color:#8bb0b5}
+
+/* a pulse of light travels down the value chain */
+.current-node{animation:chain 7.5s ease-in-out infinite}.current-node:nth-child(2){animation-delay:.7s}.current-node:nth-child(3){animation-delay:1.4s}.current-node:nth-child(4){animation-delay:2.1s}.current-node:nth-child(5){animation-delay:2.8s}
+@keyframes chain{0%,22%,100%{border-color:var(--line);box-shadow:none}9%{border-color:rgba(83,243,233,.85);box-shadow:0 0 44px rgba(83,243,233,.20),inset 0 0 34px rgba(83,243,233,.10)}}
+.project-readout strong{position:relative}.project-readout>div:first-child strong:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+
+/* ---- particle stages ---- */
+.morph-canvas{display:block;width:100%;opacity:0;transition:opacity 1.2s ease;cursor:grab;touch-action:pan-y}.morph-canvas.is-live{opacity:1}.morph-canvas:active{cursor:grabbing}
+.process-card{overflow:hidden}.molecule-canvas{height:300px;margin:-14px 0 14px}
+.conventional{background:radial-gradient(420px circle at 50% 150px,rgba(214,82,56,.14),transparent 70%),#03151f}
+.lipicure{background:radial-gradient(460px circle at 50% 150px,rgba(48,200,196,.20),transparent 70%),linear-gradient(145deg,rgba(21,103,109,.28),#03151f)}
+.process-core span{font-size:18px;width:104px;height:104px}.process-core em{font-size:12px;letter-spacing:.08em;color:var(--label)}
+
+.surface-section.biorefinery{overflow:clip}
+.product-orbit{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:64px;align-items:start}
+.orbit-core{position:sticky;top:max(24px,calc(50vh - 340px));width:100%;height:min(680px,82vh);border:0;border-radius:0;background:radial-gradient(closest-side,rgba(39,194,191,.17),transparent);box-shadow:none;justify-content:flex-end;padding-bottom:18px}
+.orbit-core .morph-canvas{position:absolute;inset:0;height:100%}
+.orbit-core:before,.orbit-core:after{inset:auto;top:50%;left:50%;width:min(100%,600px);aspect-ratio:1;translate:-50% -53%;border-color:rgba(83,243,233,.10);border-style:dashed;pointer-events:none}.orbit-core:after{width:min(82%,480px);border-style:solid}
+.orbit-core i{display:none}.orbit-core span,.orbit-core strong{position:relative;pointer-events:none}.orbit-core span{font-size:13px;letter-spacing:.08em}.orbit-core strong{margin-top:8px;font-size:21px}
+.product-grid{grid-template-columns:1fr;gap:14px}
+.bio-card{min-height:0;padding:28px 28px 30px;opacity:.74;transition:opacity .45s,border-color .45s,background .45s,transform .45s}.bio-card h3{margin:22px 0 8px;font-size:27px;font-weight:550;letter-spacing:-.02em}
+.bio-card:hover,.bio-card.is-active{opacity:1;border-color:rgba(83,243,233,.7);background:linear-gradient(120deg,rgba(24,112,116,.42),rgba(3,22,32,.9));transform:translateX(-8px)}
+.manifesto{margin-top:90px;font-size:clamp(28px,4.2vw,56px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+
+.console-bar{font-size:11px;letter-spacing:.06em;color:var(--label);height:46px}.console-body{min-height:640px}
+.stage-list button{font-size:14px;min-height:56px;align-items:center;color:#94babf}.stage-list button span{font-size:12px;color:var(--label)}
+.stage-view{position:relative;min-width:0;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 24%,rgba(33,160,166,.20),transparent 52%)}.stage-view .morph-canvas{height:330px}
+.stage-detail{padding:8px 34px 34px}.stage-detail h3{margin:10px 0 6px;font-size:34px;letter-spacing:-.035em}.stage-detail>p{font-size:16px}.stage-detail small{margin-top:20px}.stage-detail>strong{font-size:17px}.signal{height:42px}
+
+/* ---- the way back up ---- */
+.final-dive{min-height:min(100vh,980px);display:flex;flex-direction:column;justify-content:center;padding:120px 0 190px}
+.final-ocean{position:absolute;inset:0}.final-ocean canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s}
+.final-ocean:after{content:"";position:absolute;inset:0;background:radial-gradient(62% 52% at 50% 46%,rgba(1,14,26,.74),rgba(1,14,26,.30) 70%,transparent),linear-gradient(180deg,#020d15 0%,transparent 26%,transparent 62%,#01070c 97%)}
+.final-inner h2{font-size:clamp(55px,6.9vw,96px)}.final-inner h2{text-shadow:0 2px 40px rgba(0,12,26,.6)}.final-inner>p:not(.eyebrow){font-size:18px;color:#cfe4e7}.footer-line{z-index:2;background:rgba(1,8,14,.55);backdrop-filter:blur(8px)}
+
+/* ---- motion control ---- */
+.motion-toggle{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));min-width:44px;height:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(83,243,233,.35);border-radius:22px;background:rgba(2,18,28,.72);backdrop-filter:blur(10px);color:#cdeff0;font-size:13px;cursor:pointer}.motion-toggle:hover{color:var(--cyan)}.motion-toggle.is-paused{background:var(--cyan);color:#032126;font-weight:600}
+@media(max-width:680px){.motion-toggle.is-tucked{opacity:0;translate:0 20px;pointer-events:none}.motion-toggle{transition:opacity .3s,translate .3s}}
+@media(max-width:1400px){.scroll-cue{margin-right:52px}}
+
+/* ---- scroll choreography, where the browser supports it ---- */
+@supports(animation-timeline:view()){
+  html[data-motion="on"] :is(.lead-project,.founder,.collaboration):after{animation:drift-by linear both;animation-timeline:view()}
+  @keyframes drift-by{from{translate:0 -7%;scale:1.12}to{translate:0 7%;scale:1}}
+  html[data-motion="on"] .surface-section h2{background:linear-gradient(100deg,#eaffff 0 42%,#53f3e9 50%,rgba(234,255,255,.20) 58% 100%);background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:read linear both;animation-timeline:view();animation-range:entry 10% cover 42%;padding-bottom:.12em;margin-bottom:-.12em}
+  @keyframes read{from{background-position:100% 0}to{background-position:0 0}}
+  html[data-motion="on"] :is(.translation-proof article,.role-card,.knowledge-card,.journey-depth>div){animation:rise-in linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  html[data-motion="on"] :is(.translation-proof article,.role-card):nth-child(2){animation-range:entry 8% cover 34%}html[data-motion="on"] :is(.translation-proof article,.role-card):nth-child(3){animation-range:entry 16% cover 38%}html[data-motion="on"] .role-card:nth-child(4){animation-range:entry 24% cover 42%}
+  @keyframes rise-in{from{translate:0 70px;scale:.97}to{translate:0 0;scale:1}}
+}
+
+@media(max-width:980px){
+  .product-orbit{grid-template-columns:1fr;gap:0}
+  .orbit-core{position:sticky;z-index:3;top:0;width:calc(100% + 28px);margin:0 -14px 18px;height:46svh;padding-bottom:16px;background:linear-gradient(180deg,#03111a 91%,rgba(3,17,26,0))}
+  .orbit-core:before{width:44svh}.orbit-core:after{width:36svh}.orbit-core span{display:none}.orbit-core strong{font-size:16px}.orbit-core strong br{display:none}
+  .bio-card:hover,.bio-card.is-active{transform:none}
+}
+@media(max-width:680px){
+  .shell{width:calc(100% - 32px)}.orbit-core{width:calc(100% + 32px);margin:0 -16px 18px}
+  /* on phones the words sit in open water and the lab stays visible beneath them */
+  .hero-copy{align-items:flex-start}.hero-content{padding-top:96px}.hero-content h1{margin:20px 0 16px;font-size:clamp(42px,12.9vw,66px);max-width:100%}.hero-content>p{font-size:15px;line-height:1.55;max-width:100%}
+  .hero-label{font-size:11px;letter-spacing:.05em;padding:8px 11px}
+  .ocean-lens{background:linear-gradient(180deg,rgba(1,12,24,.86) 0%,rgba(1,14,28,.66) 32%,rgba(1,14,28,.10) 52%,transparent 66%,rgba(2,11,19,.92) 100%)}
+  .hero-image{background-position:70% center}.hotspot{display:block}.hotspot-label{display:none}
+  .lab-status{width:calc(100% - 58px);grid-template-columns:auto auto}.lead-project:after{inset:0;background-position:62% 90%;background-size:auto 105%;opacity:.34;mask-image:linear-gradient(180deg,transparent 30%,#000 70%)}.founder:after{opacity:.42}.status-cell{padding:12px 11px}.status-cell strong{font-size:11.5px;letter-spacing:-.01em}.hero-content{width:100%}.collaboration:after{inset:0 0 auto 0;height:620px;background-size:auto 210%;background-position:86% 0;opacity:.34;mask-image:linear-gradient(180deg,#000 20%,transparent);mask-composite:add}
+  .section-head h2,.pearl-intro h2,.founder-copy h2,.lead-project-copy h2{font-size:clamp(38px,11.4vw,46px)}
+  .value-current{padding-bottom:0;margin-top:44px}.translation-proof{margin-top:12px}.translation-proof article{min-height:0}.translation-proof h3{margin-top:26px}
+  .process-card{padding:26px 22px}.molecule-canvas{height:240px}
+  .project-readout{padding:24px 20px}.project-readout>div{grid-template-columns:1fr;gap:7px}
+  .console-body{min-height:0}.stage-view .morph-canvas{height:270px}.stage-detail{padding:0 22px 30px}.stage-detail h3{font-size:29px}.stage-list button{min-width:172px}
+  .role-card,.knowledge-card{min-height:0}.role-symbol{margin-top:20px}.role-card{padding-bottom:58px}.knowledge-card h3{margin-top:34px}
+  .final-inner h2{font-size:clamp(42px,12.6vw,54px)}.final-dive{min-height:92svh;padding:100px 0 170px}
+}
+
+/* the depth gauge gets its own lane, so it never crosses the headline */
+@media(min-width:681px) and (max-width:1379px){.hero-copy,.deck-inner{padding-left:52px}}
+html[data-motion="off"] .scroll-cue{margin-right:140px}
+/* phones held sideways */
+@media(max-height:520px) and (orientation:landscape){
+  .ocean-hero{min-height:390px}.hero-nav{height:56px}.hero-copy{align-items:flex-start}.hero-content{padding-top:76px}.hero-content h1{font-size:clamp(40px,7.2vw,64px);margin:14px 0 12px}.hero-content>p{font-size:14px;line-height:1.5;width:min(430px,100%)}
+  .hero-deck{bottom:14px}.status-cell{padding:9px 14px}.status-cell strong{margin-top:4px}.scroll-cue{display:none}.depth-readout i{height:14vh}.depth-readout b{display:none}
+  .orbit-core{height:88svh}.final-dive{min-height:560px}
+}
