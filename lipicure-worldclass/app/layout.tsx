@@ -1,6 +1,7 @@
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 import "./living.css";
+import "./internal.css";
 
 // Shared metadata and shell for the immersive LipiCure test version.
 import type { Metadata, Viewport } from "next";

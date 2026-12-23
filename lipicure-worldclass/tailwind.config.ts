@@ -15,7 +15,7 @@ const config: Config = {
         tealx: '#18bfc0'
       },
       fontFamily: {
-        sans: ['Arial', 'Helvetica', 'sans-serif']
+        sans: ['Instrument Sans Variable', 'Helvetica Neue', 'Arial', 'sans-serif']
       }
     }
   },
