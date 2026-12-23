@@ -337,7 +337,8 @@ export class LivingLab {
   private swim(dt: number) {
     const f = this.fish, t = this.t, n = f.length, c = this.css, vw = this.view.w / c[2], vh = this.view.h / c[2];
     const surf = !!this.opt.surface, wide = vw > 900;
-    const cx = (wide && !surf ? 800 : c[0] - (wide ? 0 : 30)) + Math.sin(t * .16) * (wide ? 330 : vw * .32), cy = (surf ? c[1] + 20 : wide ? 300 : c[1] - vh * .10) + Math.sin(t * .23 + 1) * (wide ? 95 : 70);
+    const cx = (surf ? c[0] - vw * .12 : wide ? 740 : c[0] - 30) + Math.sin(t * .16) * (surf ? vw * .2 : wide ? 190 : vw * .22), cy = (surf ? c[1] + 20 : wide ? 300 : c[1] - vh * .10) + Math.sin(t * .23 + 1) * (wide ? 95 : 70);
+    const left = wide && !surf ? 420 : cx - vw * .75, right = wide && !surf ? 1130 : cx + vw * .75;
     const head = Math.cos(t * .16) >= 0 ? 1 : -1, [mx, my, mp] = this.pointer;
     for (let i = 0; i < n; i++) {
       const a = f[i];
@@ -358,11 +359,13 @@ export class LivingLab {
       // each fish keeps its own place in the shoal
       const o1 = (a.seed * 91 % 1) * 2 - 1, o2 = (a.seed * 57 % 1) * 2 - 1, taper = Math.sqrt(1 - o1 * o1 * .85);
       const tx = cx + o1 * (wide ? 300 : 190), ty = cy + o2 * taper * (wide ? 125 : 95);
-      ax += clamp(tx - a.x, -300, 300) * .30 + head * 26; ay += (ty - a.y) * .34 + Math.sin(t * .9 + a.seed * 30) * 9;
+      ax += clamp(tx - a.x, -300, 300) * .62 + head * 20;
+      if (a.x > right) ax -= (a.x - right) * 1.6; else if (a.x < left) ax += (left - a.x) * 1.6;
+      ay += (ty - a.y) * .34 + Math.sin(t * .9 + a.seed * 30) * 9;
       az += (.05 + (a.seed * 7 % 1) * .42 - a.z) * .4;
       if (mp) { const dx = a.x - mx, dy = a.y - my, d = Math.hypot(dx, dy), R = 130 * mp; if (d < R) { const q = (1 - d / R) * 950 * mp / (d + 1); ax += dx * q; ay += dy * q; } }
       a.vx += ax * dt; a.vy += ay * dt; a.vz += (az - a.vz * 1.5) * dt;
-      const sp = Math.hypot(a.vx, a.vy), hi = 190, lo = 46; if (sp > hi) { const q = 1 - (1 - hi / sp) * Math.min(1, dt * 5); a.vx *= q; a.vy *= q; } else if (sp < lo) { a.vx += Math.sign(a.vx || head) * (lo - sp) * dt * 4; }
+      const sp = Math.hypot(a.vx, a.vy), hi = 150, lo = 46; if (sp > hi) { const q = 1 - (1 - hi / sp) * Math.min(1, dt * 5); a.vx *= q; a.vy *= q; } else if (sp < lo) { a.vx += Math.sign(a.vx || head) * (lo - sp) * dt * 4; }
       a.vy *= 1 - .8 * dt;
       a.x += a.vx * dt; a.y += a.vy * dt; a.z = clamp(a.z + a.vz * dt, .03, .5);
       a.y = clamp(a.y, 60, 640);
