@@ -320,7 +320,10 @@ export class LivingLab {
     let zoom = cover * 1.055, x = W / 2, y = H / 2;
     if (this.opt.surface) { zoom = cover * (portrait ? 1.35 : 1.5); x = portrait ? 1010 : 900; y = 250 - this.scroll * 60; x += Math.sin(t * .05) * 40; }
     else {
-      if (portrait) x = 1165 + Math.sin(t * .13) * 125;
+      if (portrait) {
+        // both scientists share the frame; now and then the view drifts over to the robotic arm
+        zoom = cover; x = 1347 - 230 * smooth(.45, 1, Math.sin(t * .14 - 1.2)); y -= 48;
+      }
       else x += Math.sin(t * .09) * 9;
       zoom *= 1 + s * .30; y += s * 105; if (!portrait) x += s * 130;
       // arrival: fall from the sunlit surface to the lab
@@ -330,7 +333,7 @@ export class LivingLab {
     }
     const hw = w / 2 / zoom + 14, hh = h / 2 / zoom + 10;
     x = clamp(x, hw, W - hw); y = clamp(y, hh, H - hh);
-    if (hw * 2 > W) x = W / 2; if (hh * 2 > H) y = H / 2;
+    if (hw * 2 > W) x = W / 2; if (hh * 2 > H) y = H / 2 - (portrait && !this.opt.surface ? 48 * (1 - clamp(s * 3)) : 0);
     this.css = [x, y, zoom]; this.cam = [x, y, zoom * this.dpr];
   }
 

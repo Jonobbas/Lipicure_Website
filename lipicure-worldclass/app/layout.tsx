@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lipicure.com"),
   openGraph: {
     title: "LipiCure | Engineering the Blue Bioeconomy",
-    description: "Enter LipiCure's autonomous deep-ocean biotechnology laboratory.",
+    description: "Marine biotech translation from India: turning ocean science into licensable technologies.",
     type: "website",
-    images: [{ url: "/images/lipicure-hero-v3.webp", width: 1672, height: 941, alt: "LipiCure autonomous deep-ocean biotechnology laboratory" }],
+    images: [{ url: "/images/lipicure-hero-v3.webp", width: 1672, height: 941, alt: "Illustration of an underwater marine biotechnology laboratory" }],
   },
 };
 

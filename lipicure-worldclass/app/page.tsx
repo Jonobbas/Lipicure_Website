@@ -115,7 +115,7 @@ export default function Home() {
       <section className="surface-section lead-project" id="lead-project">
         <div className="shell lead-project-grid">
           <div className="lead-project-copy reveal"><p className="eyebrow">Live contribution opportunity</p><h2>Help build the Omega-3 demonstration project.</h2><p>Our lead project explores a low-temperature marine-bioprocess pathway for protecting lipid quality, improving purification and translating South Indian pelagic biomass into an evidence-backed technology package.</p><div className="project-tags"><span>Process modelling</span><span>Lipid science</span><span>Analytics</span><span>Scale-up</span><span>Regulatory</span></div><a className="button-primary" href="/build-together">See open contribution paths <span>↗</span></a></div>
-          <div className="project-readout reveal"><div><small>PROJECT STATE</small><strong>ACTIVE DEVELOPMENT</strong></div><div><small>CURRENT LAYER</small><strong>MODEL → EVIDENCE</strong></div><div><small>CONTRIBUTORS NEEDED</small><strong>SCIENCE · INDUSTRY · TRANSLATION</strong></div><p>Predictions remain separate from validated evidence. Experimental work, authorship, IP and venture participation follow clearly defined contribution pathways.</p></div>
+          <div className="project-readout reveal"><div><small>PROJECT STATE</small><strong>IN DEVELOPMENT</strong></div><div><small>CURRENT LAYER</small><strong>MODEL → EVIDENCE</strong></div><div><small>CONTRIBUTORS NEEDED</small><strong>SCIENCE · INDUSTRY · TRANSLATION</strong></div><p>Predictions remain separate from validated evidence. Experimental work, authorship, IP and venture participation follow clearly defined contribution pathways.</p></div>
         </div>
       </section>
 
@@ -145,7 +145,7 @@ export default function Home() {
         <div className="shell pearl-layout">
           <div className="pearl-intro reveal"><p className="eyebrow">PEARL-X · Deck 05</p><h2>The digital nervous system for marine bioprocess development.</h2><p>PEARL-X connects market intelligence, simulation, experimental design and technology translation—without presenting predictions as proven evidence.</p><a className="text-link" href="#collaborate">Explore the platform <span>↗</span></a></div>
           <div className="pearl-console reveal" ref={console_}>
-            <div className="console-bar"><span/><span/><span/><b>PEARL-X / DEVELOPMENT SEQUENCE</b><em>LIVE MODEL</em></div>
+            <div className="console-bar"><span/><span/><span/><b>PEARL-X / DEVELOPMENT SEQUENCE</b><em>ILLUSTRATIVE MODEL</em></div>
             <div className="console-body">
               <div className="stage-list">{pearlStages.map((item, i) => <button className={i === activeStage ? "active" : ""} aria-pressed={i === activeStage} onClick={() => { touched.current = true; setActiveStage(i); }} key={item.id}><span>{item.id}</span>{item.title}</button>)}</div>
               <div className="stage-view"><PearlStage index={activeStage}/><div className="stage-detail" key={stage.id}><p>STAGE {stage.id}</p><h3>{stage.title}</h3><div className="signal"><i/><i/><i/><i/><i/><i/></div><p>{stage.detail}</p><small>OUTPUT</small><strong>{stage.output}</strong></div></div>
@@ -183,7 +183,7 @@ export default function Home() {
 
       <footer className="final-dive" id="contact"><FinalOcean/>
         <div className="shell final-inner reveal"><p className="eyebrow">The next chapter</p><h2>Build marine biotechnology<br/>translation—together.</h2><p>Omega-3 is the first live demonstration project. The contributor platform is the larger journey.</p><div className="final-actions"><a className="button-primary" href="/build-together">Build together <span>↗</span></a><a className="button-secondary" href="#pearl-x">Explore PEARL-X <span>→</span></a></div></div>
-        <div className="footer-line"><div className="shell"><strong>Lipi<span>Cure</span></strong><p>Marine Biotechnology Translation Platform · India</p><small><a href="https://www.linkedin.com/company/lipicure-deeptech/" target="_blank" rel="noreferrer">LinkedIn ↗</a> · © 2026</small></div></div>
+        <div className="footer-line"><address className="shell company-details"><strong>LIPICURE PRIVATE LIMITED</strong><span>CIN: U72100TN2026PTC200325</span><span>Registered office: C/O Meenakumari, Sudalaiyandinadar, Kottar, Agastheeswaram, Kanyakumari – 629002, Tamil Nadu, India</span><span>Phone: <a href="tel:+919787257265">+91 97872 57265</a></span><span>Email: <a href="mailto:founder@lipicure.com">founder@lipicure.com</a></span></address><div className="shell"><strong>Lipi<span>Cure</span></strong><p>Marine Biotechnology Translation Platform · India</p><small><a href="https://www.linkedin.com/company/lipicure-deeptech/" target="_blank" rel="noreferrer">LinkedIn ↗</a> · © 2026</small></div></div>
       </footer>
     </main>
   );
