@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "LipiCure | Engineering the Blue Bioeconomy",
     description: "Marine biotech translation from India: turning ocean science into licensable technologies.",
     type: "website",
-    images: [{ url: "/images/lipicure-hero-v3.webp", width: 1672, height: 941, alt: "Illustration of an underwater marine biotechnology laboratory" }],
+    images: [{ url: "/images/lipicure-share.jpg", width: 1200, height: 630, alt: "Illustration of an underwater marine biotechnology laboratory" }],
   },
 };
 

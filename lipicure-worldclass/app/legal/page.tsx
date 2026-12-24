@@ -54,7 +54,7 @@ export default function LegalPage() {
             ))}
           </div>
 
-          <p className="mt-10 text-sm leading-7 text-slate-500">For corporate queries or grievances, contact the Founder&apos;s Office at <a className="text-cyanx" href="mailto:founder@lipicure.com">founder@lipicure.com</a>.</p>
+          <p className="mt-10 text-sm leading-7 text-slate-500">For corporate queries or grievances, contact Sowjanniya Sridharan, Founder &amp; Director, at <a className="text-cyanx" href="mailto:founder@lipicure.com">founder@lipicure.com</a>.</p>
         </div>
       </section>
       <Footer />

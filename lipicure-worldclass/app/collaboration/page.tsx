@@ -1,5 +1,7 @@
 import ArticleShell from '@/components/content/ArticleShell';
 
+export const metadata = { title: 'Collaboration Policy | LipiCure', description: 'How LipiCure works with academic researchers, industry partners, mentors and grant ecosystems.' };
+
 const groups = [
   ['Academic researchers','Bring scientific depth, experimental capability and original research questions. LipiCure aims to connect promising work to industrial validation, product strategy and commercial pathways.'],
   ['Industry partners','Bring real process constraints, unmet needs, quality problems and market requirements. Collaboration can begin with structured problem discovery and a defined technology-development brief.'],

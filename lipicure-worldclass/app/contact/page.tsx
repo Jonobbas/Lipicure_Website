@@ -2,6 +2,8 @@ import { Mail } from 'lucide-react';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
+export const metadata = { title: 'Partner With Us | LipiCure', description: 'Contact LipiCure about scientific collaboration, industrial problems, incubation and technology development.' };
+
 export default function Page(){
   return <main>
     <div className="min-h-[75vh] bg-gradient-to-br from-ocean-950 via-ocean-900 to-ocean-800">

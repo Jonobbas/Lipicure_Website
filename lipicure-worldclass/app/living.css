@@ -140,3 +140,15 @@ html[data-motion="off"] .scroll-cue{margin-right:140px}
 .footer-line .company-details{height:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;padding:0 0 16px;border-bottom:1px solid rgba(83,243,233,.14);font-style:normal;font-size:12px;line-height:1.7;color:#a7c6cc}.footer-line .company-details strong{color:#eaffff;font-size:12px;letter-spacing:.03em}.company-details a{color:var(--cyan);display:inline-block;padding:4px 0}
 @media(max-width:1400px){.footer-line .shell:not(.company-details){padding-right:62px}}
 @media(max-width:680px){.final-dive{padding-top:100px;padding-bottom:0}.footer-line .company-details{flex-direction:column}}
+
+/* ---- team ---- */
+.team-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.team-card{--lx:50%;--ly:-40%;position:relative;overflow:hidden;padding:30px 28px 32px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(14,74,86,.42),rgba(2,16,25,.9));transition:border-color .4s,transform .4s}
+.team-card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--lx) var(--ly),rgba(83,243,233,.15),transparent 62%)}.team-card:hover:after{opacity:1}.team-card:hover{border-color:rgba(83,243,233,.6);transform:translateY(-4px)}
+.team-mark{display:grid;place-items:center;width:76px;height:76px;border:1px solid rgba(83,243,233,.4);border-radius:50%;color:var(--cyan);font-size:22px;letter-spacing:.06em;background:radial-gradient(circle,rgba(83,243,233,.16),transparent 70%)}
+.team-card h3{margin:26px 0 6px;font-size:23px;font-weight:550;letter-spacing:-.02em;text-wrap:balance}.team-card p{margin:0;font-size:15px;line-height:1.6;color:#a7c6cc}.team-card .team-role{color:var(--cyan)}.team-card .team-credential{margin:18px 0 8px;padding-top:18px;border-top:1px solid var(--line);color:#eaffff}
+@media(max-width:980px){.team-grid{grid-template-columns:1fr}}
+
+/* ---- page not found ---- */
+.lost{position:relative;min-height:100svh;display:grid;align-items:center;isolation:isolate;background:#021420}.lost:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(1,12,24,.86),rgba(1,12,24,.35) 60%,transparent),url('/images/living/lab-plate.webp') 70% center/cover}
+.lost h1{max-width:760px;margin:0 0 18px;font-size:clamp(44px,7vw,92px);font-weight:600;line-height:.95;letter-spacing:-.04em}.lost p:not(.eyebrow){max-width:520px;margin:0 0 30px;font-size:17px;line-height:1.7;color:#cfe4e7}.lost .eyebrow{margin:0 0 20px}.lost-links{display:flex;flex-wrap:wrap;gap:12px}

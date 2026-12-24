@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LivingLab } from "@/lib/ocean/living-lab";
 
 const stations = [
-  { title: "Autonomous assay station", text: "Robotic handling and sensor-led observation support reproducible marine-bioprocess experiments." },
+  { title: "Assay station concept", text: "Robotic handling and sensor-led observation support reproducible marine-bioprocess experiments." },
   { title: "Digital observation layer", text: "Live process signals are translated into models, decision support and an auditable evidence trail." },
   { title: "Biomass integrity check", text: "The first principle is preservation: temperature, oxygen exposure and quality risk are monitored before value is lost." },
 ];
@@ -55,8 +55,8 @@ export default function DeepOceanHero() {
 
   return <section className="ocean-hero" ref={heroRef}>
     <div className="hero-image"/><canvas className="hero-canvas" ref={canvasRef} aria-hidden="true"/><div className="ocean-lens"/>
-    <header className="hero-nav"><div className="shell nav-inner"><a href="#top" className="brand">Lipi<span>Cure</span><small>MARINE BIOTECH TRANSLATION</small></a><nav className="nav-links" aria-label="Main navigation"><a href="#lead-project">Live project</a><a href="#pearl-x">PEARL-X</a><a href="/ai-biotech-research">AI Research</a><a href="https://www.linkedin.com/company/lipicure-deeptech/" target="_blank" rel="noreferrer">LinkedIn</a><a className="nav-cta" href="/build-together">Build together ↗</a></nav></div></header>
-    <div className="depth-readout" aria-label="Hero scene depth from 37 to 40 metres below sea level"><span>− 37 M</span><i/><b>DESCENDING TO LIPICURE LAB / <span ref={depthRef}>038.5</span> M</b><i/><span>− 40 M</span></div>
+    <header className="hero-nav"><div className="shell nav-inner"><a href="#top" className="brand">Lipi<span>Cure</span><small>MARINE BIOTECH TRANSLATION</small></a><nav className="nav-links" aria-label="Main navigation"><a href="#lead-project">Live project</a><a href="#pearl-x">PEARL-X</a><a href="#team">Team</a><a href="/ai-biotech-research">AI Research</a><a href="https://www.linkedin.com/company/lipicure-deeptech/" target="_blank" rel="noreferrer">LinkedIn</a><a className="nav-cta" href="/build-together">Build together ↗</a></nav></div></header>
+    <div className="depth-readout" aria-label="Hero scene depth from 37 to 40 metres below sea level"><span>− 37 M</span><i/><b>DESCENDING TO THE LIPICURE VISION / <span ref={depthRef}>038.5</span> M</b><i/><span>− 40 M</span></div>
     <div className="shell hero-copy" id="top"><div className="hero-content" ref={textRef}><div className="hero-label"><i/>MARINE BIOTECH TRANSLATION · INDIA</div><h1>Marine Biotech,<span>Translated.</span></h1><p>Scientists, engineers and industry specialists, building India&apos;s marine biotech translation platform — turning ocean science into licensable technologies.</p></div></div>
     {stations.map((item,i)=><button key={item.title} ref={(el)=>{spots.current[i]=el}} className={`hotspot hotspot-${["one","two","three"][i]}`} onClick={()=>setStation(i)} aria-label={`Inspect ${item.title}`}><span className="hotspot-label">{item.title.toUpperCase()}</span></button>)}
     <div className="hero-deck"><div className="shell deck-inner"><div className="lab-status"><div className="status-cell"><span>LEAD PROJECT</span><strong><i/>OMEGA-3 TRANSLATION</strong></div><div className="status-cell"><span>BUILD MODE</span><strong>OPEN · GOVERNED</strong></div><div className="status-cell"><span>MISSION</span><strong>SCIENCE → TECHNOLOGY</strong></div></div><a href="#opportunity" className="scroll-cue">SCROLL TO DESCEND<i/></a></div></div>

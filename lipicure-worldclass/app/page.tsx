@@ -25,6 +25,12 @@ const bioProducts = [
   ["08", "Specialty actives", "Enzymes, antimicrobials and future marine-derived compounds."],
 ];
 
+const directors = [
+  { initials: "SS", name: "Sowjanniya Sridharan", role: "Founder & Director", credential: "M.Tech in Pervasive Computing Technology", focus: "Corporate governance, venture building and strategic oversight" },
+  { initials: "KK", name: "Dr. Keerthana Ponni Kandasamy", role: "Co-Founder & Director", credential: "Ph.D. in Industrial Microbiology", focus: "Quality, scale-up and technology transfer" },
+  { initials: "PL", name: "Dr. N.C.J. Packia Lekshmi", role: "Co-Founder & Director", credential: "Ph.D. in Life Sciences; M.Sc. in Microbiology", focus: "Academic research and strategic collaborations" },
+];
+
 const pearlStages = [
   { id: "01", title: "Opportunity intelligence", detail: "Market needs, patent landscapes and regulatory pathways define what is worth building.", output: "Technology Development Specification" },
   { id: "02", title: "Digital process model", detail: "Mass balance, quality kinetics and process constraints become a testable simulation architecture.", output: "Executable process hypothesis" },
@@ -75,7 +81,7 @@ export default function Home() {
   useEffect(() => {
     if (!matchMedia("(hover: hover)").matches) return;
     const move = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".current-node,.translation-proof article,.process-card,.bio-card,.role-card,.knowledge-card,.project-readout,.journey-depth>div");
+      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".current-node,.translation-proof article,.process-card,.bio-card,.role-card,.team-card,.knowledge-card,.project-readout,.journey-depth>div");
       if (!card) return;
       const r = card.getBoundingClientRect(); card.style.setProperty("--lx", `${e.clientX - r.left}px`); card.style.setProperty("--ly", `${e.clientY - r.top}px`);
     };
@@ -161,6 +167,14 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="surface-section team" id="team">
+        <div className="shell">
+          <div className="section-head reveal"><div><p className="eyebrow">Board &amp; founding team</p><h2>Complementary strengths. Shared responsibility.</h2></div><p>The Board brings together company building, life sciences, microbiology, quality systems and technology-transfer capability.</p></div>
+          <div className="team-grid reveal">{directors.map((d) => <article className="team-card" key={d.name}><span className="team-mark" aria-hidden="true">{d.initials}</span><h3>{d.name}</h3><p className="team-role">{d.role}</p><p className="team-credential">{d.credential}</p><p>{d.focus}</p></article>)}</div>
+          <a className="button-secondary" href="/team">Meet the Board and founding team <span>→</span></a>
+        </div>
+      </section>
+
       <section className="surface-section collaboration" id="collaborate">
         <div className="shell">
           <div className="section-head reveal"><div><p className="eyebrow">Build together · Deck 07</p><h2>Find the door where<br/>you can contribute.</h2></div><p>LipiCure is an orchestrator and integrator: a translation platform connecting existing public R&amp;D infrastructure, scientific depth, industrial problems and venture execution.</p></div>
@@ -182,8 +196,8 @@ export default function Home() {
       </section>
 
       <footer className="final-dive" id="contact"><FinalOcean/>
-        <div className="shell final-inner reveal"><p className="eyebrow">The next chapter</p><h2>Build marine biotechnology<br/>translation—together.</h2><p>Omega-3 is the first live demonstration project. The contributor platform is the larger journey.</p><div className="final-actions"><a className="button-primary" href="/build-together">Build together <span>↗</span></a><a className="button-secondary" href="#pearl-x">Explore PEARL-X <span>→</span></a></div></div>
-        <div className="footer-line"><address className="shell company-details"><strong>LIPICURE PRIVATE LIMITED</strong><span>CIN: U72100TN2026PTC200325</span><span>Registered office: C/O Meenakumari, Sudalaiyandinadar, Kottar, Agastheeswaram, Kanyakumari – 629002, Tamil Nadu, India</span><span>Phone: <a href="tel:+919787257265">+91 97872 57265</a></span><span>Email: <a href="mailto:founder@lipicure.com">founder@lipicure.com</a></span></address><div className="shell"><strong>Lipi<span>Cure</span></strong><p>Marine Biotechnology Translation Platform · India</p><small><a href="https://www.linkedin.com/company/lipicure-deeptech/" target="_blank" rel="noreferrer">LinkedIn ↗</a> · © 2026</small></div></div>
+        <div className="shell final-inner reveal"><p className="eyebrow">The next chapter</p><h2>Build marine biotechnology<br/>translation—together.</h2><p>Omega-3 is the first demonstration project. The contributor platform is the larger journey.</p><div className="final-actions"><a className="button-primary" href="/build-together">Build together <span>↗</span></a><a className="button-secondary" href="#pearl-x">Explore PEARL-X <span>→</span></a></div></div>
+        <div className="footer-line"><address className="shell company-details"><strong>LIPICURE PRIVATE LIMITED</strong><span>CIN: U72100TN2026PTC200325</span><span>Registered office: C/O Meenakumari, Sudalaiyandinadar, Kottar, Agastheeswaram, Kanyakumari – 629002, Tamil Nadu, India</span><span>Phone: <a href="tel:+919787257265">+91 97872 57265</a></span><span>Email: <a href="mailto:founder@lipicure.com">founder@lipicure.com</a></span><span>Queries and grievances: Sowjanniya Sridharan, Founder &amp; Director</span></address><div className="shell"><strong>Lipi<span>Cure</span></strong><p>Marine Biotechnology Translation Platform · India</p><small><a href="https://www.linkedin.com/company/lipicure-deeptech/" target="_blank" rel="noreferrer">LinkedIn ↗</a> · © 2026</small></div></div>
       </footer>
     </main>
   );
