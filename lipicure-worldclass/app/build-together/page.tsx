@@ -1,4 +1,6 @@
 import ContributionForm from "@/components/contribution-form";
+
+export const metadata = { title: 'Build Together | LipiCure', description: 'Choose a contribution path: share a problem, advise a sprint, co-develop a technology, provide access or mentor.' };
 const paths=[
 {n:"01",title:"Share a problem",time:"15–30 minutes",contribution:"Bring one genuine marine-processing, quality, supply-chain or market pain point from your work. It becomes an input to Opportunity Intelligence—not a commitment to join a project.",pathway:"A focused problem-framing conversation, a clearer innovation question and an invitation to continue only if the fit is useful."},
 {n:"02",title:"Advise a sprint",time:"2–4 hours per month",contribution:"Review one defined TDS or development sprint: scale-up realism, critical parameters, market demand, regulation, quality or manufacturability.",pathway:"Documented expert recognition, visibility into the project outcome and first access to later co-development opportunities."},

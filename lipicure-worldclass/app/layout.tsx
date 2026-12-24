@@ -1,7 +1,12 @@
+import "@fontsource-variable/instrument-sans";
 import "./globals.css";
+import "./living.css";
+import "./internal.css";
 
 // Shared metadata and shell for the immersive LipiCure test version.
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import MotionToggle from "@/components/ocean-v3/MotionToggle";
+import { motionBoot } from "@/lib/ocean/motion";
 
 export const metadata: Metadata = {
   title: "LipiCure | Engineering the Blue Bioeconomy",
@@ -9,11 +14,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lipicure.com"),
   openGraph: {
     title: "LipiCure | Engineering the Blue Bioeconomy",
-    description: "Enter LipiCure's autonomous deep-ocean biotechnology laboratory.",
+    description: "Marine biotech translation from India: turning ocean science into licensable technologies.",
     type: "website",
+    images: [{ url: "/images/lipicure-share.jpg", width: 1200, height: 630, alt: "Illustration of an underwater marine biotechnology laboratory" }],
   },
 };
 
+export const viewport: Viewport = { themeColor: "#020b13" };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: motionBoot }}/></head><body>{children}<MotionToggle/></body></html>;
 }

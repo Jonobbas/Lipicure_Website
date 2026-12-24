@@ -1,5 +1,7 @@
 import ArticleShell from '@/components/content/ArticleShell';
 
+export const metadata = { title: 'Founder Story | LipiCure', description: 'How LipiCure grew through curiosity, collaboration and people from many disciplines.' };
+
 export default function FounderStoryPage() {
   return (
     <ArticleShell

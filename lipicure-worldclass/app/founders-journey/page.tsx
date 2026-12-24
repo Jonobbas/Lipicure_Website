@@ -1,3 +1,5 @@
+
+export const metadata = { title: 'The Founders’ Journey | LipiCure', description: 'How scientists, industry experts, mentors and builders are expanding LipiCure together.' };
 const chapters = [
   { n: "01", title: "The first current", text: "The journey began with nearly two decades of experience in heavy engineering, manufacturing quality and complex project environments. That experience created a conviction: scientific breakthroughs create lasting value only when they are translated into disciplined, repeatable systems." },
   { n: "02", title: "The ocean revealed the opportunity", text: "Kanniyakumari and South India’s pelagic marine economy opened a larger question. Could abundant biological resources, advanced science and industrial execution be connected to build higher-value marine biotechnology from India?" },

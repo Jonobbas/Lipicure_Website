@@ -12,6 +12,8 @@ import {
   Zap,
 } from 'lucide-react';
 
+export const metadata = { title: 'The LipiCure Operating System | LipiCure', description: 'Design Thinking, Lean Startup and Agile applied to marine biotechnology development.' };
+
 const stages = [
   {
     number: '01',
