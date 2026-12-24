@@ -9,7 +9,7 @@ type Shapes = typeof import("@/lib/ocean/shapes");
 const FISH = "/images/silver-pelagic-fish-blue-v2.webp";
 
 /** Calls `start` once the element is close to the viewport, and cleans up after it. */
-function useNear(ref: React.RefObject<HTMLElement>, start: () => () => void) {
+function useNear(ref: React.RefObject<HTMLElement | null>, start: () => () => void) {
   const go = useRef(start);
   useEffect(() => {
     const el = ref.current; if (!el) return;
@@ -21,7 +21,7 @@ function useNear(ref: React.RefObject<HTMLElement>, start: () => () => void) {
 }
 
 function useStage(index: number, shapes: (s: Shapes, n: number, fish?: HTMLImageElement) => (() => Cloud)[], opt: StageOptions, needsFish = false) {
-  const canvas = useRef<HTMLCanvasElement>(null), stage = useRef<MorphStage>(), want = useRef(index);
+  const canvas = useRef<HTMLCanvasElement>(null), stage = useRef<MorphStage | undefined>(undefined), want = useRef(index);
   want.current = index;
   useNear(canvas, () => {
     let gone = false;
